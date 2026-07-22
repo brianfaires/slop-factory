@@ -1,0 +1,27 @@
+# Local model command/HTTP-wrapper example.
+[roles.implementer]
+backend = "local"
+model = "local-code-model"
+command = ["local-model-json-worker", "--endpoint", "http://127.0.0.1:8080/v1"]
+timeout_seconds = 180
+retry_budget = 2
+context_budget = 12000
+cost_class = "cheap"
+environment_allowlist = ["PATH", "HOME"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"
+
+# Arbitrary command-worker example. The program reads WorkerBrief JSON on stdin.
+[roles.verifier]
+backend = "command"
+model = "none"
+command = ["python", "tools/custom_worker.py"]
+timeout_seconds = 60
+retry_budget = 1
+context_budget = 4000
+cost_class = "cheap"
+environment_allowlist = ["PATH", "HOME", "LANG"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"

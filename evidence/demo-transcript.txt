@@ -1,0 +1,131 @@
+$ submit
+{
+  "id": "df81649c3075",
+  "request": "Build a word-count CLI",
+  "profile": "standard",
+  "risk_reasons": [
+    "Profile 'standard' was requested; effective profile is 'standard'.",
+    "The request appears local and reversible; no external write or deployment is authorized."
+  ],
+  "status": "ready",
+  "current_stage": "risk_analysis",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z"
+}
+RUN_ID=df81649c3075
+$ run
+{
+  "id": "df81649c3075",
+  "request": "Build a word-count CLI",
+  "profile": "standard",
+  "risk_reasons": [
+    "Profile 'standard' was requested; effective profile is 'standard'.",
+    "The request appears local and reversible; no external write or deployment is authorized."
+  ],
+  "status": "waiting",
+  "current_stage": "clarification",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z"
+}
+$ questions
+[
+  {
+    "id": "29c92edc9a26",
+    "run_id": "df81649c3075",
+    "question": "How should punctuation affect word boundaries?",
+    "proposed_default": "Count whitespace-delimited tokens as words.",
+    "consequence": "The generated CLI will use whitespace tokenization, so attached punctuation does not add words.",
+    "safe_default": true,
+    "created_at": "2026-01-01T00:00:00Z",
+    "deadline": "2026-01-01T00:05:00Z",
+    "answer": null,
+    "answered_at": null,
+    "default_applied": false
+  }
+]
+$ resume
+{
+  "id": "df81649c3075",
+  "request": "Build a word-count CLI",
+  "profile": "standard",
+  "risk_reasons": [
+    "Profile 'standard' was requested; effective profile is 'standard'.",
+    "The request appears local and reversible; no external write or deployment is authorized."
+  ],
+  "status": "completed",
+  "current_stage": "delivery",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:05:01Z"
+}
+$ inspect
+{
+  "id": "df81649c3075",
+  "request": "Build a word-count CLI",
+  "profile": "standard",
+  "risk_reasons": [
+    "Profile 'standard' was requested; effective profile is 'standard'.",
+    "The request appears local and reversible; no external write or deployment is authorized."
+  ],
+  "status": "completed",
+  "current_stage": "delivery",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:05:01Z"
+}
+$ delivery report
+# Delivery report
+
+## Implemented and verified
+- Runnable word-count CLI
+- Focused automated tests
+- Independent specification and quality roles when selected by profile
+- Real smoke command
+
+## Implemented but not verified
+- Live Codex/Claude execution adapters are configured examples only.
+
+## Assumptions/defaults
+- Count whitespace-delimited tokens as words.
+
+## Skipped checks
+- none
+
+## Blocked or degraded
+- none
+
+## Residual risks
+- Local subprocess controls are useful boundaries, not a hardened sandbox.
+- The deterministic MVP backend implements the demonstrated word-count vertical slice.
+
+## Evidence
+- acceptance: completed
+- clarification: completed
+- decomposition: completed
+- delivery: completed
+- implementation: completed
+- intake: completed
+- planning: completed
+- quality_review: completed
+- risk_analysis: completed
+- smoke: completed
+- spec_review: completed
+- specification: completed
+- verification: completed
+
+## Reproduce
+Run the generated `app.py` and inspect `smoke_test` and `automated_verification` artifacts through the factory CLI.
+
+$ smoke evidence
+# Command evidence
+
+status: passed
+exit_code: 0
+argv: ["/home/brian/software-factory/.venv/bin/python3", "app.py", "one two, three four"]
+cwd: /home/brian/software-factory/evidence/demo-state/runs/df81649c3075/output
+duration_seconds: 0.0911
+stdout:
+{"words": 4}
+stderr:
+(empty)
+
+$ direct smoke
+{"words": 4}

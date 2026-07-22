@@ -1,0 +1,27 @@
+# Illustrative live-provider boundary; not exercised by the verified demo.
+# The command must normalize provider output to one WorkerResult JSON object.
+[roles.planner]
+backend = "codex"
+model = "fable-5"
+command = ["codex-worker-adapter", "--model", "fable-5"]
+timeout_seconds = 300
+retry_budget = 1
+context_budget = 32000
+cost_class = "strong"
+environment_allowlist = ["PATH", "HOME"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"
+
+[roles.final_reviewer]
+backend = "claude"
+model = "gpt-5.6-sol"
+command = ["claude-worker-adapter", "--model", "gpt-5.6-sol"]
+timeout_seconds = 300
+retry_budget = 1
+context_budget = 32000
+cost_class = "strong"
+environment_allowlist = ["PATH", "HOME"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"

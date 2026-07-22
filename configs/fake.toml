@@ -1,0 +1,28 @@
+state_dir = ".software-factory"
+clarification_timeout_seconds = 300
+command_timeout_seconds = 30
+max_output_chars = 20000
+
+[roles.planner]
+backend = "fake"
+model = "fable-5"
+timeout_seconds = 120
+retry_budget = 1
+context_budget = 16000
+cost_class = "strong"
+environment_allowlist = ["PATH", "HOME", "LANG"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"
+
+[roles.final_reviewer]
+backend = "fake"
+model = "gpt-5.6-sol"
+timeout_seconds = 120
+retry_budget = 1
+context_budget = 16000
+cost_class = "strong"
+environment_allowlist = ["PATH", "HOME", "LANG"]
+filesystem_scope = "run-workspace"
+concurrency = 1
+output_format = "json"
