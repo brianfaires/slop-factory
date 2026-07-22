@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from software_factory.backends import (
+from slop_factory.backends import (
     DeterministicBackend,
     SubprocessBackend,
     WorkerBrief,
     build_backends,
 )
-from software_factory.config import FactoryConfig, RoleConfig
-from software_factory.runner import CommandRunner, UnsafeCommandError
+from slop_factory.config import FactoryConfig, RoleConfig
+from slop_factory.runner import CommandRunner, UnsafeCommandError
 
 
 def test_configurable_model_defaults_are_not_workflow_constants(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-# Software Factory
+# Slop Factory
 
 A CLI-first, local-first MVP for turning informal software requests into persisted, inspectable, evidence-backed runs. The current deterministic vertical slice builds and verifies a small Python word-count CLI; the orchestration core is framework-neutral and worker backends are configured by role.
 
@@ -12,7 +12,7 @@ From a fresh checkout:
 
 ```bash
 uv sync --frozen --python 3.12
-uv run software-factory --help
+uv run slop-factory --help
 ./scripts/quality.sh
 ```
 
@@ -22,30 +22,30 @@ No model credentials are needed for the deterministic backend or test suite.
 
 ```bash
 STATE=.demo-state
-uv run software-factory --state-dir "$STATE" submit \
+uv run slop-factory --state-dir "$STATE" submit \
   "Build a word-count CLI" --profile standard --json
 
 # Replace RUN_ID with the submitted id.
-uv run software-factory --state-dir "$STATE" run RUN_ID \
+uv run slop-factory --state-dir "$STATE" run RUN_ID \
   --now 2026-01-01T00:00:00+00:00 --json
-uv run software-factory --state-dir "$STATE" questions RUN_ID --json
+uv run slop-factory --state-dir "$STATE" questions RUN_ID --json
 
 # Either answer the question, or deterministically exercise the safe timeout default:
-uv run software-factory --state-dir "$STATE" resume RUN_ID \
+uv run slop-factory --state-dir "$STATE" resume RUN_ID \
   --now 2026-01-01T00:05:01+00:00 --json
 
-uv run software-factory --state-dir "$STATE" inspect RUN_ID --json
-uv run software-factory --state-dir "$STATE" artifacts RUN_ID --json
-uv run software-factory --state-dir "$STATE" show RUN_ID delivery_report
+uv run slop-factory --state-dir "$STATE" inspect RUN_ID --json
+uv run slop-factory --state-dir "$STATE" artifacts RUN_ID --json
+uv run slop-factory --state-dir "$STATE" show RUN_ID delivery_report
 ```
 
 Other lifecycle commands:
 
 ```bash
-uv run software-factory --state-dir "$STATE" answer RUN_ID QUESTION_ID "Treat punctuation as word boundaries."
-uv run software-factory --state-dir "$STATE" retry RUN_ID verification
-uv run software-factory --state-dir "$STATE" resume RUN_ID
-uv run software-factory --state-dir "$STATE" cancel RUN_ID
+uv run slop-factory --state-dir "$STATE" answer RUN_ID QUESTION_ID "Treat punctuation as word boundaries."
+uv run slop-factory --state-dir "$STATE" retry RUN_ID verification
+uv run slop-factory --state-dir "$STATE" resume RUN_ID
+uv run slop-factory --state-dir "$STATE" cancel RUN_ID
 ```
 
 `run` and `resume` are intentionally equivalent. Completed stages are skipped; interrupted `running` stages are attempted again and create versioned artifacts rather than overwriting prior evidence.
@@ -87,7 +87,7 @@ uv run ruff check .
 uv run mypy src tests
 uv run pytest
 uv build
-uv run software-factory --help
+uv run slop-factory --help
 ```
 
 ## Documentation

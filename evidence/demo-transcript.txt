@@ -1,6 +1,6 @@
 $ submit
 {
-  "id": "df81649c3075",
+  "id": "e83d6c094969",
   "request": "Build a word-count CLI",
   "profile": "standard",
   "risk_reasons": [
@@ -12,10 +12,10 @@ $ submit
   "created_at": "2026-01-01T00:00:00Z",
   "updated_at": "2026-01-01T00:00:00Z"
 }
-RUN_ID=df81649c3075
+RUN_ID=e83d6c094969
 $ run
 {
-  "id": "df81649c3075",
+  "id": "e83d6c094969",
   "request": "Build a word-count CLI",
   "profile": "standard",
   "risk_reasons": [
@@ -30,8 +30,8 @@ $ run
 $ questions
 [
   {
-    "id": "29c92edc9a26",
-    "run_id": "df81649c3075",
+    "id": "a5e499d34c64",
+    "run_id": "e83d6c094969",
     "question": "How should punctuation affect word boundaries?",
     "proposed_default": "Count whitespace-delimited tokens as words.",
     "consequence": "The generated CLI will use whitespace tokenization, so attached punctuation does not add words.",
@@ -45,7 +45,7 @@ $ questions
 ]
 $ resume
 {
-  "id": "df81649c3075",
+  "id": "e83d6c094969",
   "request": "Build a word-count CLI",
   "profile": "standard",
   "risk_reasons": [
@@ -59,7 +59,7 @@ $ resume
 }
 $ inspect
 {
-  "id": "df81649c3075",
+  "id": "e83d6c094969",
   "request": "Build a word-count CLI",
   "profile": "standard",
   "risk_reasons": [
@@ -119,9 +119,9 @@ $ smoke evidence
 
 status: passed
 exit_code: 0
-argv: ["/home/brian/software-factory/.venv/bin/python3", "app.py", "one two, three four"]
-cwd: /home/brian/software-factory/evidence/demo-state/runs/df81649c3075/output
-duration_seconds: 0.0911
+argv: ["/home/brian/slop-factory/.venv/bin/python3", "app.py", "one two, three four"]
+cwd: /home/brian/slop-factory/evidence/demo-state/runs/e83d6c094969/output
+duration_seconds: 0.1053
 stdout:
 {"words": 4}
 stderr:

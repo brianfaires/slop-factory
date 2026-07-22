@@ -5,4 +5,4 @@ uv run ruff check .
 uv run mypy src tests
 uv run pytest
 uv build
-uv run software-factory --help >/dev/null
+uv run slop-factory --help >/dev/null

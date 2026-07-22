@@ -18,7 +18,7 @@
     "tests pass",
     "evidence is orchestrator-verified"
   ],
-  "allowed_scope": "/home/brian/software-factory/evidence/demo-state/runs/df81649c3075",
+  "allowed_scope": "/home/brian/slop-factory/evidence/demo-state/runs/e83d6c094969",
   "forbidden_actions": [
     "push",
     "deploy",
@@ -37,7 +37,7 @@
   ],
   "verification_commands": [
     [
-      "/home/brian/software-factory/.venv/bin/python3",
+      "/home/brian/slop-factory/.venv/bin/python3",
       "-m",
       "unittest",
       "discover"

@@ -1,4 +1,4 @@
-state_dir = ".software-factory"
+state_dir = ".slop-factory"
 clarification_timeout_seconds = 300
 command_timeout_seconds = 30
 max_output_chars = 20000

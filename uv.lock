@@ -358,7 +358,7 @@ wheels = [
 ]
 
 [[package]]
-name = "software-factory"
+name = "slop-factory"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

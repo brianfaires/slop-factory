@@ -6,7 +6,7 @@ from pathlib import Path
 
 def cli(state: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "software_factory", "--state-dir", str(state), *args],
+        [sys.executable, "-m", "slop_factory", "--state-dir", str(state), *args],
         text=True,
         capture_output=True,
         check=False,

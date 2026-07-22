@@ -8,9 +8,9 @@ from collections.abc import Callable, Mapping
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from software_factory.backends import WorkerBackend, WorkerBrief, WorkerResult, build_backends
-from software_factory.config import FactoryConfig
-from software_factory.models import (
+from slop_factory.backends import WorkerBackend, WorkerBrief, WorkerResult, build_backends
+from slop_factory.config import FactoryConfig
+from slop_factory.models import (
     ArtifactRecord,
     ClarificationQuestion,
     CommandEvidence,
@@ -18,8 +18,8 @@ from software_factory.models import (
     RunStatus,
     StageStatus,
 )
-from software_factory.runner import CommandRunner
-from software_factory.storage import Storage
+from slop_factory.runner import CommandRunner
+from slop_factory.storage import Storage
 
 STAGE_DEPENDENCIES: dict[str, tuple[str, ...]] = {
     "implementation": ("acceptance", "planning", "decomposition"),

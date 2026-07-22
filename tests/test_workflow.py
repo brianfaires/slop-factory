@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from software_factory.backends import DeterministicBackend, WorkerBrief, WorkerResult
-from software_factory.models import RunStatus, StageStatus
-from software_factory.workflow import Factory
+from slop_factory.backends import DeterministicBackend, WorkerBrief, WorkerResult
+from slop_factory.models import RunStatus, StageStatus
+from slop_factory.workflow import Factory
 
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
 

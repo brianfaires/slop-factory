@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from software_factory.models import CommandEvidence
+from slop_factory.models import CommandEvidence
 
 
 class UnsafeCommandError(ValueError):

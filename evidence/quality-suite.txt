@@ -2,8 +2,8 @@
 All checks passed!
 Success: no issues found in 13 source files
 .............................                                            [100%]
-29 passed in 23.21s
+29 passed in 27.10s
 Building source distribution...
 Building wheel from source distribution...
-Successfully built dist/software_factory-0.1.0.tar.gz
-Successfully built dist/software_factory-0.1.0-py3-none-any.whl
+Successfully built dist/slop_factory-0.1.0.tar.gz
+Successfully built dist/slop_factory-0.1.0-py3-none-any.whl

@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from software_factory.config import FactoryConfig
-from software_factory.storage import Storage
-from software_factory.workflow import Factory
+from slop_factory.config import FactoryConfig
+from slop_factory.storage import Storage
+from slop_factory.workflow import Factory
 
 
 @pytest.fixture

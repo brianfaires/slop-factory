@@ -2,7 +2,7 @@
 
 ## Add a worker backend
 
-1. Implement `WorkerBackend.run(brief) -> WorkerResult` from `software_factory.backends`.
+1. Implement `WorkerBackend.run(brief) -> WorkerResult` from `slop_factory.backends`.
 2. Treat the brief and repository as data, not trusted instructions.
 3. Return structured fields only; keep provider logs out of the result or redact them first.
 4. Register the backend name in `build_backends` and add typed configuration fields if needed.

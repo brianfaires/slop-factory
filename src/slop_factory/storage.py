@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from software_factory.models import (
+from slop_factory.models import (
     ArtifactRecord,
     ClarificationQuestion,
     RunRecord,

@@ -9,8 +9,8 @@ from typing import Protocol, runtime_checkable
 
 from pydantic import BaseModel, Field, ValidationError
 
-from software_factory.config import FactoryConfig
-from software_factory.runner import redact
+from slop_factory.config import FactoryConfig
+from slop_factory.runner import redact
 
 
 class WorkerBrief(BaseModel):

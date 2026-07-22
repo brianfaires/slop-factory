@@ -113,7 +113,7 @@ class FactoryConfig(BaseModel):
 
     @classmethod
     def from_toml(cls, path: Path, *, state_dir: Path | None = None) -> Self:
-        defaults = cls(state_dir=state_dir or Path(".software-factory")).model_dump(mode="python")
+        defaults = cls(state_dir=state_dir or Path(".slop-factory")).model_dump(mode="python")
         configured = tomllib.loads(path.read_text())
         if state_dir is not None:
             configured["state_dir"] = state_dir

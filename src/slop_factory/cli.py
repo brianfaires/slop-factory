@@ -9,9 +9,9 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from software_factory.config import FactoryConfig
-from software_factory.storage import Storage
-from software_factory.workflow import Factory
+from slop_factory.config import FactoryConfig
+from slop_factory.storage import Storage
+from slop_factory.workflow import Factory
 
 
 def _jsonable(value: BaseModel | list[Any]) -> Any:
@@ -38,7 +38,7 @@ def _time(raw: str | None) -> datetime | None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="software-factory")
+    parser = argparse.ArgumentParser(prog="slop-factory")
     parser.add_argument("--config", type=Path, help="TOML configuration file")
     parser.add_argument("--state-dir", type=Path, help="durable state root (overrides config)")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -90,7 +90,7 @@ def run_cli(args: argparse.Namespace) -> int:
     if args.config:
         config = FactoryConfig.from_toml(args.config, state_dir=args.state_dir)
     else:
-        config = FactoryConfig(state_dir=args.state_dir or Path(".software-factory"))
+        config = FactoryConfig(state_dir=args.state_dir or Path(".slop-factory"))
     factory = Factory(Storage(config.database_path), config=config)
     command = str(args.command)
     if command == "submit":
